@@ -2,7 +2,7 @@
 
 An original, one-thumb neon arcade game built for **YouTube Playables**.
 
-**Play:** https://umeshrock-hub.github.io/neon-drift/
+**Play:** https://neon-drift-arcade.netlify.app (Netlify) · https://umeshrock-hub.github.io/neon-drift/ (GitHub Pages)
 · [Privacy Policy](https://umeshrock-hub.github.io/neon-drift/privacy.html)
 · [Terms of Service](https://umeshrock-hub.github.io/neon-drift/terms.html)
 · [Support](https://umeshrock-hub.github.io/neon-drift/support.html)
@@ -47,5 +47,10 @@ npm test          # 40 automated checks
 npm run build     # rebuilds index.html and dist/index.html from src/
 ```
 Then commit and push. GitHub Pages updates within about a minute.
+
+To update Netlify (the build puts the public files in `site/`):
+```
+npx netlify-cli deploy --prod --dir site
+```
 
 See [TECHNICAL.md](TECHNICAL.md) for the architecture, the Playables integration, performance and testing.
