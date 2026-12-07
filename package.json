@@ -1,0 +1,14 @@
+{
+  "name": "neon-drift",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Neon Drift - a one-thumb neon arcade game for YouTube Playables",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/sim.test.mjs"
+  },
+  "devDependencies": {
+    "terser": "^5.36.0"
+  }
+}

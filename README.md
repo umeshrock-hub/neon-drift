@@ -1,50 +1,51 @@
 # Neon Drift
 
-An original neon arcade game for phones and computers, built for **YouTube Playables**.
+An original, one-thumb neon arcade game built for **YouTube Playables**.
 
-You steer a glowing ship through a rain of neon blocks and spinning saws. Collect orbs to build combos, skim close past obstacles for bonus points, and grab power-ups. The game speeds up the longer you survive.
+**Play:** https://umeshrock-hub.github.io/neon-drift/
+· [Privacy Policy](https://umeshrock-hub.github.io/neon-drift/privacy.html)
+· [Terms of Service](https://umeshrock-hub.github.io/neon-drift/terms.html)
+· [Support](https://umeshrock-hub.github.io/neon-drift/support.html)
+
+You steer a glowing ship through falling neon blocks, spinning saws and narrow gates. Collect orbs to build combos, skim close past obstacles for bonus points, and grab power-ups. Every run earns XP, which levels you up and unlocks new ships.
+
+## Features
+- **Instant start:** one 21 KB file that is ready to play in under 1 second
+- **Controls that fit one thumb:** drag anywhere to steer, or use the keyboard or mouse on a computer
+- **First-play tutorial:** short hints appear as each new thing shows up, and the first orbs fall right next to your ship for an easy early win
+- **Progression:** XP and levels, 6 unlockable ships, and 12 achievements
+- **Daily reward:** play once a day to keep your streak; the first run each day starts with a shield and earns 2x XP
+- **Saved progress:** saved to YouTube's cloud inside Playables, or in your browser on the website
+- **Settings:** sound on/off and screen shake on/off. Screen shake starts off if your device's "reduce motion" setting is on
+- **Pause:** an on-screen pause button, plus P / Esc; the game also pauses when you switch tabs or YouTube pauses it
+- **Adapts to slow devices:** if a device can't keep about 40 fps, the game turns down its effects automatically
 
 ## Controls
 | Action | Touch | Keyboard / Mouse |
 |---|---|---|
-| Steer | Drag anywhere (relative drag, so your thumb never covers the ship) | ← → / A D / move the mouse |
+| Steer | Drag anywhere | ← → / A D / mouse |
 | Start / Retry | Tap | Space / Enter / click |
-| Pause | — | P / Esc |
-| Mute (outside YouTube only) | — | M |
+| Pause | Pause button (top-left) | P / Esc |
+| Sound | SOUND button | M |
 
-## Power-ups
-- **S – Shield**: protects you from one hit
-- **T – Slow-mo**: slows everything down for 4 seconds
-- **M – Magnet**: pulls orbs toward you for 6 seconds
+## Project layout
+| Path | What it is |
+|---|---|
+| `src/game.js` | Game source code (edit this) |
+| `src/index.html` | Page source that loads the Playables SDK |
+| `index.html` | **Built** game: minified and in one file, served by GitHub Pages (don't edit) |
+| `dist/index.html` | Same build, for the Playables upload |
+| `privacy.html`, `terms.html`, `support.html`, `pages.css` | Policy and support pages |
+| `build.mjs` | Build script (minify and inline) |
+| `tests/sim.test.mjs` | Automated tests |
+| `TECHNICAL.md` | Technical documentation |
 
-## Files
-- `index.html`: the page, which loads the YouTube Playables SDK
-- `game.js`: the whole game (canvas rendering and synthesized sound, no asset files)
-
-## YouTube Playables integration
-- Loads the SDK `https://www.youtube.com/game_api/v1` before the game code
-- `ytgame.game.firstFrameReady()` after the first frame is drawn, then `ytgame.game.gameReady()`
-- Saves the best score in the cloud with `ytgame.game.saveData` and `loadData`
-- Sends the score on game over with `ytgame.engagement.sendScore`
-- Responds to `ytgame.system.onPause` and `onResume`, and to `isAudioEnabled` and `onAudioEnabledChange`
-- Makes no other network requests and loads no external assets
-- Outside YouTube, the SDK calls are skipped and the best score is saved in `localStorage`
-
-## Run locally
-Open `index.html` in a browser, or serve the folder:
+## Develop
 ```
-python -m http.server 8000
+npm install       # once
+npm test          # 40 automated checks
+npm run build     # rebuilds index.html and dist/index.html from src/
 ```
-Then visit http://localhost:8000
+Then commit and push. GitHub Pages updates within about a minute.
 
-## Host on GitHub Pages
-```
-git init
-git add .
-git commit -m "Neon Drift"
-git branch -M main
-git remote add origin https://github.com/<your-username>/neon-drift.git
-git push -u origin main
-```
-Then on GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-Your game will be at `https://<your-username>.github.io/neon-drift/`.
+See [TECHNICAL.md](TECHNICAL.md) for the architecture, the Playables integration, performance and testing.
